@@ -63,5 +63,8 @@
     "unrs-resolver": true,
     "@parcel/watcher": false,
     "esbuild": false
+  },
+  "volta": {
+    "node": "24.18.0"
   }
 }

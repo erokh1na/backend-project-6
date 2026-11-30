@@ -7,6 +7,8 @@
 Учебный проект Хекслета: https://ru.hexlet.io/programs/backend
 Как это должно работать: https://files.hexlet.app/a/0rk6cs
 
+Задеплоенное приложение: https://erokh1na-backend-project-6-2de7.twc1.net
+
 
 ## Стек
 
