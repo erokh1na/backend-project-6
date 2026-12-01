@@ -1,0 +1,1 @@
+<a class="<%= it.class %>" href="<%= it.href %>"><%= it.value %></a>

@@ -1,6 +1,4 @@
-// @ts-check
-
-import { closeDb, createDb, runMigrations } from './index.js';
+import { closeDb, createDb, runMigrations } from './index.ts';
 
 const db = createDb(process.env.NODE_ENV ?? 'development');
 await runMigrations(db);

@@ -1,11 +1,10 @@
-// @ts-check
-
 export default {
   translation: {
-    appName: 'Fastify Boilerplate',
+    appName: 'Task Manager',
     validation: {
       required: 'Must not be empty',
       users: {
+        emailFormat: 'Wrong email format',
         emailTaken: 'This email is already registered',
         passwordLength: 'Must be at least 3 characters',
       },
@@ -25,6 +24,15 @@ export default {
           error: 'Failed to register',
           success: 'User registered successfully',
         },
+        edit: {
+          success: 'Data updated',
+          error: 'Failed to update the data',
+        },
+        remove: {
+          success: 'User deleted successfully',
+          error: 'Failed to delete user',
+        },
+        accessDenied: 'Access denied',
       },
       authError: 'Access denied! Please login',
     },
@@ -47,9 +55,23 @@ export default {
         id: 'ID',
         email: 'Email',
         createdAt: 'Created at',
+        actions: 'Actions',
+        buttons: {
+          edit: 'Update',
+          remove: 'Remove',
+        },
+        form: {
+          firstName: 'First name',
+          lastName: 'Last name',
+          email: 'Email',
+          password: 'Password',
+        },
         new: {
           submit: 'Register',
           signUp: 'Register',
+        },
+        edit: {
+          header: 'Edit user',
         },
       },
       welcome: {

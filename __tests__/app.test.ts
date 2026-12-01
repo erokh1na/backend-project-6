@@ -1,17 +1,16 @@
-// @ts-check
-
 import { describe, beforeAll, it, expect } from '@jest/globals';
 
 import fastify from 'fastify';
+import type { FastifyInstance } from 'fastify';
 import init from '../server/plugin.js';
 
 describe('requests', () => {
-  let app;
+  let app: FastifyInstance;
 
   beforeAll(async () => {
     app = fastify({
       exposeHeadRoutes: false,
-      logger: { target: 'pino-pretty' },
+      logger: { transport: { target: 'pino-pretty' } },
     });
     await init(app);
   });

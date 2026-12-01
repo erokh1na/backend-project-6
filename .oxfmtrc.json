@@ -4,8 +4,7 @@
   "ignorePatterns": [
     "node_modules/",
     "dist/",
-    "db/",
-    "server/migrations/",
+    ".pglite/",
     "package-lock.json",
     "*.json",
     "*.md",

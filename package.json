@@ -9,10 +9,11 @@
   },
   "scripts": {
     "test": "jest --verbose --runInBand",
-    "lint": "oxlint --deny-warnings && oxfmt --check",
+    "lint": "oxlint --deny-warnings && oxfmt --check && tsc",
     "lint:fix": "oxfmt && oxlint --fix",
     "build": "vite build",
-    "start": "fastify start server/plugin.js -l debug -P -o"
+    "start": "fastify start server/plugin.js -l debug -P -o",
+    "typecheck": "tsc"
   },
   "jest": {
     "modulePathIgnorePatterns": [
@@ -20,6 +21,9 @@
     ],
     "setupFiles": [
       "dotenv/config"
+    ],
+    "extensionsToTreatAsEsm": [
+      ".ts"
     ]
   },
   "license": "ISC",
@@ -41,14 +45,19 @@
     "lodash": "^4.18.1",
     "pg": "^8.23.1",
     "pino-pretty": "^13.2.0",
-    "qs": "^6.16.1"
+    "qs": "^6.16.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@babel/preset-typescript": "^7.29.17",
+    "@faker-js/faker": "^10.6.0",
     "@jest/globals": "^30.5.2",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.5",
     "@types/jest": "^30.0.0",
+    "@types/lodash": "^4.17.28",
     "@types/node": "^26.6.5",
+    "@types/qs": "^6.15.1",
     "concurrently": "^10.0.6",
     "dotenv": "^18.0.9",
     "drizzle-kit": "^1.0.0-beta.22",
@@ -57,6 +66,7 @@
     "oxfmt": "^0.74.0",
     "oxlint": "^1.89.0",
     "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
     "vite": "^8.3.5"
   },
   "allowScripts": {

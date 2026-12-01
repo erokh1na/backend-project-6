@@ -9,5 +9,5 @@
     "browser": true,
     "node": true
   },
-  "ignorePatterns": ["**/node_modules/**", "**/dist/**", "**/db/**", "server/migrations/**"]
+  "ignorePatterns": ["**/node_modules/**", "**/dist/**", ".pglite/**"]
 }

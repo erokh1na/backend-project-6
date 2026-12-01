@@ -1,11 +1,10 @@
-// @ts-check
-
 export default {
   translation: {
-    appName: 'Fastify Шаблон',
+    appName: 'Менеджер задач',
     validation: {
       required: 'Не должно быть пустым',
       users: {
+        emailFormat: 'Неверный формат email',
         emailTaken: 'Этот email уже зарегистрирован',
         passwordLength: 'Не меньше 3 символов',
       },
@@ -25,6 +24,15 @@ export default {
           error: 'Не удалось зарегистрировать',
           success: 'Пользователь успешно зарегистрирован',
         },
+        edit: {
+          success: 'Данные обновлены',
+          error: 'Не получилось обновить данные',
+        },
+        remove: {
+          success: 'Пользователь успешно удалён',
+          error: 'Не удалось удалить пользователя',
+        },
+        accessDenied: 'Доступ запрещен',
       },
       authError: 'Доступ запрещён! Пожалуйста, авторизируйтесь.',
     },
@@ -47,9 +55,23 @@ export default {
         id: 'ID',
         email: 'Email',
         createdAt: 'Дата создания',
+        actions: 'Действия',
+        buttons: {
+          edit: 'Изменить',
+          remove: 'Удалить',
+        },
+        form: {
+          firstName: 'Имя',
+          lastName: 'Фамилия',
+          email: 'Email',
+          password: 'Пароль',
+        },
         new: {
           submit: 'Сохранить',
           signUp: 'Регистрация',
+        },
+        edit: {
+          header: 'Изменение пользователя',
         },
       },
       welcome: {

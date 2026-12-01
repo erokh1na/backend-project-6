@@ -4,7 +4,7 @@ install:
 	npm install
 
 db-migrate:
-	node server/db/migrate.js
+	node server/db/migrate.ts
 
 db-generate:
 	npx drizzle-kit generate
@@ -26,7 +26,7 @@ start-frontend:
 	npx vite build --watch
 
 lint:
-	npx oxlint --deny-warnings && npx oxfmt --check
+	npx oxlint --deny-warnings && npx oxfmt --check && npx tsc
 
 test:
 	npm test -s

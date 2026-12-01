@@ -1,17 +1,16 @@
-// @ts-check
-
 import i18next from 'i18next';
 import _ from 'lodash';
+import type { FastifyInstance } from 'fastify';
 
-export default (app) => ({
-  route(name) {
-    return app.reverse(name);
+export default (app: FastifyInstance) => ({
+  route(name: string, params?: Record<string, string | number>) {
+    return app.reverse(name, params);
   },
-  t(key) {
+  t(key: string) {
     return i18next.t(key);
   },
   _,
-  getAlertClass(type) {
+  getAlertClass(type: string) {
     switch (type) {
       case 'error':
         return 'border-red-300 bg-red-50 text-red-900';
@@ -23,7 +22,7 @@ export default (app) => ({
         throw new Error(`Unknown flash type: '${type}'`);
     }
   },
-  formatDate(str) {
+  formatDate(str: string | Date) {
     const date = new Date(str);
     return date.toLocaleString();
   },

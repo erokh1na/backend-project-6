@@ -1,0 +1,33 @@
+<% layout("../layouts/application", { header: it.t('views.users.edit.header') }) %>
+
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <form action="<%= it.route('user', { id: String(it.user.id) }) %>" method="post">
+    <input type="hidden" name="_method" value="patch">
+    <%~ include("../mixins/input", {
+      entity: it.user,
+      propertyName: 'firstName',
+      label: it.t('views.users.form.firstName'),
+      errors: it.errors,
+    }) %>
+    <%~ include("../mixins/input", {
+      entity: it.user,
+      propertyName: 'lastName',
+      label: it.t('views.users.form.lastName'),
+      errors: it.errors,
+    }) %>
+    <%~ include("../mixins/input", {
+      entity: it.user,
+      propertyName: 'email',
+      label: it.t('views.users.form.email'),
+      errors: it.errors,
+    }) %>
+    <%~ include("../mixins/input", {
+      entity: it.user,
+      propertyName: 'password',
+      label: it.t('views.users.form.password'),
+      errors: it.errors,
+      type: 'password',
+    }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.users.new.submit') }) %>
+  </form>
+</div>

@@ -1,6 +1,6 @@
-// @ts-check
+import type { FastifyInstance } from 'fastify';
 
-export default (app) => {
+export default (app: FastifyInstance) => {
   app
     .get('/', { name: 'root' }, (_req, reply) => {
       reply.render('welcome/index');

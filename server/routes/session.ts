@@ -1,11 +1,13 @@
-// @ts-check
-
 import i18next from 'i18next';
+import type { FastifyInstance } from 'fastify';
+import type { User } from '../db/schema.ts';
 
-export default (app) => {
+type SignInForm = { email?: string; password?: string };
+
+export default (app: FastifyInstance) => {
   app
     .get('/session/new', { name: 'newSession' }, (_req, reply) => {
-      const signInForm = {};
+      const signInForm: SignInForm = {};
       reply.render('session/new', { signInForm });
     })
     .post(
@@ -13,25 +15,26 @@ export default (app) => {
       { name: 'session' },
       app.fp.authenticate('form', async (req, reply, err, user) => {
         if (err) {
-          return app.httpErrors.internalServerError(err);
+          throw app.httpErrors.internalServerError(err.message);
         }
         if (!user) {
-          const signInForm = req.body.data;
+          const { data: signInForm } = req.body as { data: SignInForm };
           const errors = {
-            email: [{ message: i18next.t('flash.session.create.error') }],
+            email: [i18next.t('flash.session.create.error')],
           };
+          req.flash('error', i18next.t('flash.session.create.error'));
           reply.render('session/new', { signInForm, errors });
-          return reply;
+          return;
         }
-        await req.logIn(user);
+        await req.logIn(user as User);
         req.flash('success', i18next.t('flash.session.create.success'));
         reply.redirect(app.reverse('root'));
-        return reply;
       }),
     )
-    .delete('/session', (req, reply) => {
-      req.logOut();
+    .delete('/session', async (req, reply) => {
+      await req.logOut();
       req.flash('info', i18next.t('flash.session.delete.success'));
       reply.redirect(app.reverse('root'));
+      return reply;
     });
 };
