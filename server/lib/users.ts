@@ -1,14 +1,12 @@
-import { eq } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import i18next from 'i18next';
 import { z } from 'zod';
 import type { Db } from '../db/index.ts';
-import { users } from '../db/schema.ts';
-import type { User } from '../db/schema.ts';
+import { users, type User } from '../db/schemas/index.ts';
 import encrypt from './secure.ts';
 
 const minPasswordLength = 3;
 
-// Сообщения берутся из i18next в момент вызова, поэтому схема собирается функцией
 const buildSchema = () => {
   const messages = {
     required: i18next.t('validation.required'),
@@ -27,10 +25,7 @@ const buildSchema = () => {
   });
 };
 
-/** Данные формы пользователя: регистрация и редактирование */
 export type UserInput = z.infer<ReturnType<typeof buildSchema>>;
-
-/** Ошибки в виде { поле: ['сообщение'] }, пустой объект означает валидные данные */
 export type ValidationErrors = Partial<Record<keyof UserInput, string[]>>;
 
 export const findByEmail = async (db: Db, email: string): Promise<User | undefined> => {
@@ -43,7 +38,7 @@ export const findById = async (db: Db, id: number): Promise<User | undefined> =>
   return user;
 };
 
-export const findAll = (db: Db): Promise<User[]> => db.select().from(users);
+export const findAll = (db: Db): Promise<User[]> => db.select().from(users).orderBy(asc(users.id));
 
 export const verifyPassword = (user: User, password: string): boolean =>
   encrypt(password) === user.passwordDigest;
@@ -60,10 +55,6 @@ export const update = (db: Db, id: number, { firstName, lastName, email, passwor
 
 export const remove = (db: Db, id: number) => db.delete(users).where(eq(users.id, id)).returning();
 
-/**
- * Проверяет данные формы. userId передаётся при редактировании:
- * email этого пользователя не считается занятым.
- */
 export const validate = async (
   db: Db,
   data: Partial<UserInput>,

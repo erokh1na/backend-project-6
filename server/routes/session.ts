@@ -1,6 +1,6 @@
 import i18next from 'i18next';
 import type { FastifyInstance } from 'fastify';
-import type { User } from '../db/schema.ts';
+import type { User } from '../db/schemas/index.ts';
 
 type SignInForm = { email?: string; password?: string };
 

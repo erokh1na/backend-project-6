@@ -18,7 +18,7 @@ import addRoutes from './routes/index.ts';
 import getHelpers from './helpers/index.ts';
 import { closeDb, createDb } from './db/index.ts';
 import { findById } from './lib/users.ts';
-import type { User } from './db/schema.ts';
+import type { User } from './db/schemas/index.ts';
 import fastifyMethodOverride from '@hexlet/fastify-method-override';
 import FormStrategy from './lib/passportStrategies/FormStrategy.ts';
 

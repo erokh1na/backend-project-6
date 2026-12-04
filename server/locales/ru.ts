@@ -8,6 +8,9 @@ export default {
         emailTaken: 'Этот email уже зарегистрирован',
         passwordLength: 'Не меньше 3 символов',
       },
+      statuses: {
+        nameTaken: 'Статус с таким названием уже существует',
+      },
     },
     flash: {
       session: {
@@ -34,11 +37,24 @@ export default {
         },
         accessDenied: 'Доступ запрещен',
       },
+      statuses: {
+        create: {
+          success: 'Статус успешно создан',
+        },
+        update: {
+          success: 'Статус успешно изменён',
+        },
+        remove: {
+          success: 'Статус успешно удалён',
+          error: 'Не удалось удалить статус',
+        },
+      },
       authError: 'Доступ запрещён! Пожалуйста, авторизируйтесь.',
     },
     layouts: {
       application: {
         users: 'Пользователи',
+        statuses: 'Статусы',
         signIn: 'Вход',
         signUp: 'Регистрация',
         signOut: 'Выход',
@@ -79,6 +95,21 @@ export default {
           hello: 'Привет от Хекслета!',
           description: 'Практические курсы по программированию',
           more: 'Узнать Больше',
+        },
+      },
+      statuses: {
+        id: 'ID',
+        name: 'Название',
+        createdAt: 'Дата создания',
+        actions: 'Действия',
+        buttons: {
+          create: 'Создать статус',
+          edit: 'Изменить',
+          remove: 'Удалить',
+          submit: 'Создать',
+        },
+        form: {
+          name: 'Название',
         },
       },
     },

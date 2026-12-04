@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import i18next from 'i18next';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { User } from '../db/schema.ts';
+import type { User } from '../db/schemas/index.ts';
 import { create, findAll, remove, update, validate } from '../lib/users.ts';
 import type { UserInput } from '../lib/users.ts';
 
@@ -17,7 +17,7 @@ export default (app: FastifyInstance) => {
   };
 
   const requireSelf = async (req: FastifyRequest<{ Params: UserParams }>, reply: FastifyReply) => {
-    if (Number(req.params.id) !== getCurrentUser(req).id) {
+    if (+req.params.id !== getCurrentUser(req).id) {
       req.flash('error', i18next.t('flash.users.accessDenied'));
       return reply.redirect(app.reverse('users'));
     }

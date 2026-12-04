@@ -12,5 +12,16 @@
       "email": "lawrence.kulas87@outlook.com",
       "password": "O6AvLIQL1cbzrre"
     }
+  },
+  "statuses": {
+    "existing": {
+      "name": "Новый"
+    },
+    "another": {
+      "name": "В работе"
+    },
+    "new": {
+      "name": "На тестировании"
+    }
   }
 }

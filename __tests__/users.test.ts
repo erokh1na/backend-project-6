@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import { ne } from 'drizzle-orm';
 
 import init from '../server/plugin.js';
-import { users } from '../server/db/schema.ts';
+import { users } from '../server/db/schemas/user.ts';
 import encrypt from '../server/lib/secure.ts';
 import { runMigrations } from '../server/db/index.ts';
 import { findByEmail, findById } from '../server/lib/users.ts';

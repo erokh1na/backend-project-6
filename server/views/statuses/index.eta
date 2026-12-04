@@ -1,0 +1,47 @@
+<% layout("../layouts/application") %>
+
+<div class="overflow-x-auto">
+  <% if (it.isAuthenticated()) { %>
+  <%~ include("../mixins/linkTo", {
+    href: it.route('newStatus'),
+    class: 'mt-5 inline-block h-fit rounded bg-blue-600 px-6 py-3 text-lg text-white hover:bg-blue-700',
+    value: it.t('views.statuses.buttons.create'),
+  }) %>
+  <% } %>
+  <table class="mt-5 w-full bg-white text-left">
+    <thead>
+      <tr>
+        <th class="px-3 py-3"><%= it.t('views.statuses.id') %></th>
+        <th class="px-3 py-3"><%= it.t('views.statuses.name') %></th>
+        <th class="px-3 py-3"><%= it.t('views.statuses.createdAt') %></th>
+        <% if (it.isAuthenticated()) { %>
+        <th class="px-3 py-3"><%= it.t('views.statuses.actions') %></th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% it.statuses.forEach((status) => { %>
+      <tr class="odd:bg-gray-50">
+        <td class="px-3 py-2"><%= status.id %></td>
+        <td class="px-3 py-2"><%= status.name %></td>
+        <td class="px-3 py-2"><%= it.formatDate(status.createdAt) %></td>
+        <% if (it.isAuthenticated()) { %>
+        <td class="flex gap-2 px-3 py-2">
+          <%~ include("../mixins/linkTo", {
+            href: it.route('editStatus', { id: status.id }),
+            class: 'inline-block h-fit rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700',
+            value: it.t('views.statuses.buttons.edit'),
+          }) %>
+          <%~ include("../mixins/buttonTo", {
+            action: it.route('removeStatus', { id: status.id }),
+            method: 'delete',
+            class: 'inline-block h-fit cursor-pointer rounded bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700',
+            value: it.t('views.statuses.buttons.remove'),
+          }) %>
+        </td>
+        <% } %>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

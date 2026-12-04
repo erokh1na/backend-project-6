@@ -8,6 +8,9 @@ export default {
         emailTaken: 'This email is already registered',
         passwordLength: 'Must be at least 3 characters',
       },
+      statuses: {
+        nameTaken: 'A status with this name already exists',
+      },
     },
     flash: {
       session: {
@@ -34,11 +37,24 @@ export default {
         },
         accessDenied: 'Access denied',
       },
+      statuses: {
+        create: {
+          success: 'Status created successfully',
+        },
+        update: {
+          success: 'Status updated successfully',
+        },
+        remove: {
+          success: 'Status deleted successfully',
+          error: 'Failed to delete status',
+        },
+      },
       authError: 'Access denied! Please login',
     },
     layouts: {
       application: {
         users: 'Users',
+        statuses: 'Statuses',
         signIn: 'Login',
         signUp: 'Register',
         signOut: 'Logout',
@@ -79,6 +95,21 @@ export default {
           hello: 'Hello from Hexlet!',
           description: 'Online programming school',
           more: 'Learn more',
+        },
+      },
+      statuses: {
+        id: 'ID',
+        name: 'Name',
+        createdAt: 'Created at',
+        actions: 'Actions',
+        buttons: {
+          create: 'Create status',
+          edit: 'Update',
+          remove: 'Remove',
+          submit: 'Submit',
+        },
+        form: {
+          name: 'Name',
         },
       },
     },
