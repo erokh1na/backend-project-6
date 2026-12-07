@@ -3,15 +3,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sql } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
-import { users, statuses, type NewStatus, type Status } from '../../server/db/schemas/index.ts';
+import {
+  users,
+  statuses,
+  tasks,
+  type NewStatus,
+  type Status,
+  type NewTask,
+} from '../../server/db/schemas/index.ts';
 import type { NewUser, User } from '../../server/db/schemas/index.ts';
 import { findByEmail } from '../../server/lib/users.ts';
 import type { UserInput } from '../../server/lib/users.ts';
-import { findByName, type StatusInput } from '../../server/lib/status.ts';
+import { findByName as findStatusByName, type StatusInput } from '../../server/lib/status.ts';
+import { findByName as findTaskByName } from '../../server/lib/tasks.ts';
 
 type TestData = {
-  users: { new: UserInput; existing: UserInput };
+  users: { new: UserInput; another: UserInput; existing: UserInput };
   statuses: { new: StatusInput; another: StatusInput; existing: StatusInput };
+  tasks: { new: { name: string; description: string }; existing: StatusInput };
 };
 
 const getFixturePath = (filename: string) => path.join('..', '..', '__fixtures__', filename);
@@ -22,9 +31,10 @@ const getFixtureData = <T>(filename: string): T => JSON.parse(readFixture(filena
 export const getTestData = () => getFixtureData<TestData>('testData.json');
 
 export const prepareData = async (app: FastifyInstance) => {
-  await app.db.execute(sql`TRUNCATE TABLE users, statuses RESTART IDENTITY CASCADE`);
+  await app.db.execute(sql`TRUNCATE TABLE users, statuses, tasks RESTART IDENTITY CASCADE`);
   await app.db.insert(users).values(getFixtureData<NewUser[]>('users.json'));
   await app.db.insert(statuses).values(getFixtureData<NewStatus[]>('statuses.json'));
+  await app.db.insert(tasks).values(getFixtureData<NewTask[]>('tasks.json'));
 };
 
 /** Пользователь из фикстур: если его нет в базе, тест падает сразу с понятной ошибкой */
@@ -37,9 +47,17 @@ export const getUserByEmail = async (app: FastifyInstance, email: string): Promi
 };
 
 export const getStatusByName = async (app: FastifyInstance, name: string): Promise<Status> => {
-  const status = await findByName(app.db, name);
+  const status = await findStatusByName(app.db, name);
   if (!status) {
     throw new Error(`Status ${name} not found in test database`);
   }
   return status;
+};
+
+export const getTaskByName = async (app: FastifyInstance, name: string) => {
+  const task = await findTaskByName(app.db, name);
+  if (!task) {
+    throw new Error(`Task ${name} not found in test database`);
+  }
+  return task;
 };

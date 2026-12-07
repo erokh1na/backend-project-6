@@ -23,9 +23,12 @@ describe('test statuses CRUD', () => {
   });
 
   it('index', async () => {
+    const cookies = await signIn(app, testData.users.existing);
+
     const response = await app.inject({
       method: 'GET',
       url: app.reverse('statuses'),
+      cookies,
     });
 
     expect(response.statusCode).toBe(200);
@@ -236,8 +239,8 @@ describe('test statuses CRUD', () => {
   });
 
   it('delete', async () => {
-    const { existing } = testData.statuses;
-    const status = await getStatusByName(app, existing.name);
+    const { another } = testData.statuses;
+    const status = await getStatusByName(app, another.name);
     const cookies = await signIn(app, testData.users.existing);
 
     const response = await app.inject({
@@ -265,5 +268,9 @@ describe('test statuses CRUD', () => {
 
     const notDeletedStatus = await findById(app.db, status.id);
     expect(notDeletedStatus).toBeDefined();
+  });
+
+  afterAll(async () => {
+    await app.close();
   });
 });

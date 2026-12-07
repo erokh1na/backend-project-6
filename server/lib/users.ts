@@ -49,7 +49,7 @@ export const create = (db: Db, { firstName, lastName, email, password }: UserInp
 export const update = (db: Db, id: number, { firstName, lastName, email, password }: UserInput) =>
   db
     .update(users)
-    .set({ firstName, lastName, email, passwordDigest: encrypt(password) })
+    .set({ firstName, lastName, email, passwordDigest: encrypt(password), updatedAt: new Date() })
     .where(eq(users.id, id))
     .returning({ updatedId: users.id });
 

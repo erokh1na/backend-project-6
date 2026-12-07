@@ -16,5 +16,11 @@
     "lastName": "Murray",
     "email": "nona_murray@yahoo.com",
     "passwordDigest": "760391e7dceb3cf65ee23e97ca3db8c1515d18c3434b003c1fd781053afcf86f"
+  },
+  {
+    "firstName": "Dora",
+    "lastName": "Nikolaus",
+    "email": "dora.nikolaus21@yahoo.com",
+    "passwordDigest": "<хеш пароля>"
   }
 ]

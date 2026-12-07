@@ -11,6 +11,12 @@
       "lastName": "Kulas",
       "email": "lawrence.kulas87@outlook.com",
       "password": "O6AvLIQL1cbzrre"
+    },
+    "another": {
+      "firstName": "Dora",
+      "lastName": "Nikolaus",
+      "email": "dora.nikolaus21@yahoo.com",
+      "password": "Xc4TqPz9LmW2vBn"
     }
   },
   "statuses": {
@@ -22,6 +28,19 @@
     },
     "new": {
       "name": "На тестировании"
+    }
+  },
+  "tasks": {
+    "existing": {
+      "name": "Fix login page",
+      "description": "Users cannot sign in with a valid password",
+      "statusId": 1,
+      "creatorId": 1,
+      "executorId": 2
+    },
+    "new": {
+      "name": "Write release notes",
+      "description": "Prepare notes for the next release"
     }
   }
 }

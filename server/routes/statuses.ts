@@ -11,7 +11,7 @@ export default (app: FastifyInstance) => {
   const auth = { preValidation: app.authenticate };
 
   app
-    .get('/statuses', { name: 'statuses' }, async (_req, reply) => {
+    .get('/statuses', { name: 'statuses', ...auth }, async (_req, reply) => {
       const statuses = await findAll(app.db);
 
       reply.render('/statuses/index', { statuses });
@@ -86,13 +86,12 @@ export default (app: FastifyInstance) => {
         try {
           await remove(app.db, id);
           req.flash('info', i18next.t('flash.statuses.remove.success'));
-          reply.redirect('/statuses');
-          return reply;
         } catch {
           req.flash('error', i18next.t('flash.statuses.remove.error'));
-          reply.redirect('/statuses');
-          return reply;
         }
+
+        reply.redirect('/statuses');
+        return reply;
       },
     );
 };

@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import { ne } from 'drizzle-orm';
 
 import init from '../server/plugin.js';
-import { users } from '../server/db/schemas/user.ts';
+import { tasks, users } from '../server/db/schemas/index.ts';
 import encrypt from '../server/lib/secure.ts';
 import { runMigrations } from '../server/db/index.ts';
 import { findByEmail, findById } from '../server/lib/users.ts';
@@ -216,6 +216,8 @@ describe('test users CRUD', () => {
     const user = await getUserByEmail(app, existing.email);
     const cookies = await signIn(app, existing);
 
+    await app.db.delete(tasks);
+
     const response = await app.inject({
       method: 'DELETE',
       url: app.reverse('removeUser', { id: user.id }),
@@ -260,6 +262,23 @@ describe('test users CRUD', () => {
 
     const notDeletedUser = await findById(app.db, user.id);
     expect(notDeletedUser).toBeDefined();
+  });
+
+  it('does not delete a user linked to a task', async () => {
+    const { existing } = testData.users;
+    const user = await getUserByEmail(app, existing.email);
+    const cookies = await signIn(app, existing);
+
+    const response = await app.inject({
+      method: 'DELETE',
+      url: app.reverse('removeUser', { id: user.id }),
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(302);
+
+    const notDeleted = await findById(app.db, user.id);
+    expect(notDeleted).toBeDefined();
   });
 
   afterAll(async () => {

@@ -49,12 +49,25 @@ export default {
           error: 'Failed to delete status',
         },
       },
+      tasks: {
+        create: {
+          success: 'Task created successfully',
+        },
+        update: {
+          success: 'Task updated successfully',
+        },
+        remove: {
+          success: 'Task deleted successfully',
+          error: 'Failed to delete the task',
+        },
+      },
       authError: 'Access denied! Please login',
     },
     layouts: {
       application: {
         users: 'Users',
         statuses: 'Statuses',
+        tasks: 'Tasks',
         signIn: 'Login',
         signUp: 'Register',
         signOut: 'Logout',
@@ -110,6 +123,27 @@ export default {
         },
         form: {
           name: 'Name',
+        },
+      },
+      tasks: {
+        id: 'ID',
+        name: 'Name',
+        status: 'Status',
+        creator: 'Author',
+        executor: 'Executor',
+        createdAt: 'Created at',
+        actions: 'Actions',
+        buttons: {
+          create: 'Create task',
+          edit: 'Edit',
+          remove: 'Delete',
+          submit: 'Submit',
+        },
+        form: {
+          name: 'Name',
+          description: 'Description',
+          status: 'Status',
+          executor: 'Executor',
         },
       },
     },

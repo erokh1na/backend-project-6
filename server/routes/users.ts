@@ -85,13 +85,12 @@ export default (app: FastifyInstance) => {
           await remove(app.db, user.id);
           await req.logout();
           req.flash('info', i18next.t('flash.users.remove.success'));
-          reply.redirect(app.reverse('users'));
-          return reply;
         } catch {
           req.flash('error', i18next.t('flash.users.remove.error'));
-          reply.redirect(app.reverse('users'));
-          return reply;
         }
+
+        reply.redirect(app.reverse('users'));
+        return reply;
       },
     );
 };

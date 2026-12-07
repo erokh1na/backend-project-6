@@ -5,7 +5,7 @@ import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { migrate as migratePglite } from 'drizzle-orm/pglite/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
-import * as schema from './schemas/index.ts';
+import { relations } from './schemas/index.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const migrationsFolder = path.join(root, 'drizzle');
@@ -18,11 +18,11 @@ const migrationsFolder = path.join(root, 'drizzle');
 export const createDb = (mode: string) => {
   const url = process.env.DATABASE_URL;
   if (url && mode !== 'test') {
-    return drizzlePg(url, { schema });
+    return drizzlePg(url, { relations });
   }
 
   const dataDir = mode === 'test' ? undefined : path.join(root, '.pglite');
-  return drizzlePglite({ client: new PGlite(dataDir), schema });
+  return drizzlePglite({ client: new PGlite(dataDir), relations });
 };
 
 /**
@@ -31,7 +31,7 @@ export const createDb = (mode: string) => {
  */
 export type Db = ReturnType<typeof createDb>;
 
-const isPglite = (db: Db): db is ReturnType<typeof drizzlePglite<typeof schema>> =>
+const isPglite = (db: Db): db is ReturnType<typeof drizzlePglite<never, typeof relations>> =>
   db.$client instanceof PGlite;
 
 export const runMigrations = (db: Db) =>

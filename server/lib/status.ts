@@ -35,7 +35,7 @@ export const create = (db: Db, { name }: StatusInput) => db.insert(statuses).val
 export const update = (db: Db, id: number, { name }: StatusInput) =>
   db
     .update(statuses)
-    .set({ name })
+    .set({ name, updatedAt: new Date() })
     .where(eq(statuses.id, id))
     .returning({ updatedId: statuses.id });
 

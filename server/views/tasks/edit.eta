@@ -1,0 +1,33 @@
+<% layout("../layouts/application") %>
+
+<div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
+  <form action="<%= it.route('task', { id: String(it.task.id)}) %>" method="post">
+   <input type="hidden" name="_method" value="patch">
+    <%~ include("../mixins/input", {
+      entity: it.task,
+      propertyName: 'name',
+      label: it.t('views.tasks.form.name'),
+      errors: it.errors,
+    }) %>
+    <%~ include("../mixins/textarea", {
+      entity: it.task,
+      propertyName: 'description',
+      label: it.t('views.tasks.form.description'),
+    }) %>
+    <%~ include('../mixins/select', {
+      entity: it.task,
+      propertyName: 'statusId',
+      label: it.t('views.tasks.form.statusId'),
+      errors: it.errors,
+      options: it.statuses
+    }) %>
+    <%~ include('../mixins/select', {
+      entity: it.task,
+      propertyName: 'executorId',
+      label: it.t('views.tasks.form.executorId'),
+      errors: it.errors,
+      options: it.users
+    }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.tasks.buttons.submit') }) %>
+  </form>
+</div>

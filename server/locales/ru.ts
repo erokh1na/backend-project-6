@@ -49,12 +49,25 @@ export default {
           error: 'Не удалось удалить статус',
         },
       },
+      tasks: {
+        create: {
+          success: 'Задача успешно создана',
+        },
+        update: {
+          success: 'Задача успешно изменена',
+        },
+        remove: {
+          success: 'Задача успешно удалена',
+          error: 'Не удалось удалить задачу',
+        },
+      },
       authError: 'Доступ запрещён! Пожалуйста, авторизируйтесь.',
     },
     layouts: {
       application: {
         users: 'Пользователи',
         statuses: 'Статусы',
+        tasks: 'Задачи',
         signIn: 'Вход',
         signUp: 'Регистрация',
         signOut: 'Выход',
@@ -110,6 +123,27 @@ export default {
         },
         form: {
           name: 'Название',
+        },
+      },
+      tasks: {
+        id: 'ID',
+        name: 'Название',
+        status: 'Статус',
+        creator: 'Автор',
+        executor: 'Исполнитель',
+        createdAt: 'Дата создания',
+        actions: 'Действия',
+        buttons: {
+          create: 'Создать задачу',
+          edit: 'Изменить',
+          remove: 'Удалить',
+          submit: 'Готово',
+        },
+        form: {
+          name: 'Название',
+          description: 'Описание',
+          status: 'Статус',
+          executor: 'Исполнитель',
         },
       },
     },
