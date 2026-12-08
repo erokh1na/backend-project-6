@@ -7,19 +7,25 @@ import {
   users,
   statuses,
   tasks,
+  labels,
   type NewStatus,
   type Status,
+  type Label,
   type NewTask,
+  type NewLabel,
 } from '../../server/db/schemas/index.ts';
 import type { NewUser, User } from '../../server/db/schemas/index.ts';
 import { findByEmail } from '../../server/lib/users.ts';
 import type { UserInput } from '../../server/lib/users.ts';
+import type { LabelInput } from '../../server/lib/labels.ts';
 import { findByName as findStatusByName, type StatusInput } from '../../server/lib/status.ts';
 import { findByName as findTaskByName } from '../../server/lib/tasks.ts';
+import { findByName as findLabelByName } from '../../server/lib/labels.ts';
 
 type TestData = {
   users: { new: UserInput; another: UserInput; existing: UserInput };
   statuses: { new: StatusInput; another: StatusInput; existing: StatusInput };
+  labels: { new: LabelInput; another: LabelInput; existing: LabelInput };
   tasks: { new: { name: string; description: string }; existing: StatusInput };
 };
 
@@ -31,9 +37,10 @@ const getFixtureData = <T>(filename: string): T => JSON.parse(readFixture(filena
 export const getTestData = () => getFixtureData<TestData>('testData.json');
 
 export const prepareData = async (app: FastifyInstance) => {
-  await app.db.execute(sql`TRUNCATE TABLE users, statuses, tasks RESTART IDENTITY CASCADE`);
+  await app.db.execute(sql`TRUNCATE TABLE users, statuses, labels, tasks RESTART IDENTITY CASCADE`);
   await app.db.insert(users).values(getFixtureData<NewUser[]>('users.json'));
   await app.db.insert(statuses).values(getFixtureData<NewStatus[]>('statuses.json'));
+  await app.db.insert(labels).values(getFixtureData<NewLabel[]>('labels.json'));
   await app.db.insert(tasks).values(getFixtureData<NewTask[]>('tasks.json'));
 };
 
@@ -52,6 +59,14 @@ export const getStatusByName = async (app: FastifyInstance, name: string): Promi
     throw new Error(`Status ${name} not found in test database`);
   }
   return status;
+};
+
+export const getLabelByName = async (app: FastifyInstance, name: string): Promise<Label> => {
+  const label = await findLabelByName(app.db, name);
+  if (!label) {
+    throw new Error(`Label ${name} not found in test database`);
+  }
+  return label;
 };
 
 export const getTaskByName = async (app: FastifyInstance, name: string) => {

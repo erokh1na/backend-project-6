@@ -9,7 +9,7 @@ export default {
         passwordLength: 'Не меньше 3 символов',
       },
       statuses: {
-        nameTaken: 'Статус с таким названием уже существует',
+        nameTaken: 'Такое название уже используется',
       },
     },
     flash: {
@@ -61,12 +61,25 @@ export default {
           error: 'Не удалось удалить задачу',
         },
       },
+      labels: {
+        create: {
+          success: 'Метка успешно создана',
+        },
+        update: {
+          success: 'Метка успешно изменена',
+        },
+        remove: {
+          success: 'Метка успешно удалена',
+          error: 'Не удалось удалить метку',
+        },
+      },
       authError: 'Доступ запрещён! Пожалуйста, авторизируйтесь.',
     },
     layouts: {
       application: {
         users: 'Пользователи',
         statuses: 'Статусы',
+        labels: 'Метки',
         tasks: 'Задачи',
         signIn: 'Вход',
         signUp: 'Регистрация',
@@ -144,6 +157,21 @@ export default {
           description: 'Описание',
           status: 'Статус',
           executor: 'Исполнитель',
+        },
+      },
+      labels: {
+        id: 'ID',
+        name: 'Название',
+        createdAt: 'Дата создания',
+        actions: 'Действия',
+        buttons: {
+          create: 'Создать метку',
+          edit: 'Изменить',
+          remove: 'Удалить',
+          submit: 'Создать',
+        },
+        form: {
+          name: 'Название',
         },
       },
     },

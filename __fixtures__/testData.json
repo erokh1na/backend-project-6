@@ -30,6 +30,17 @@
       "name": "На тестировании"
     }
   },
+  "labels": {
+    "existing": {
+      "name": "Важное"
+    },
+    "another": {
+      "name": "Баг"
+    },
+    "new": {
+      "name": "Документация"
+    }
+  },
   "tasks": {
     "existing": {
       "name": "Fix login page",

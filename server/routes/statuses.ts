@@ -21,7 +21,7 @@ export default (app: FastifyInstance) => {
       reply.render('/statuses/new', { status: {} });
     })
     .post<{ Body: StatusBody }>('/statuses', { ...auth }, async (req, reply) => {
-      const { data } = req.body;
+      const data = req.body.data;
       const errors = await validate(app.db, data);
 
       if (!_.isEmpty(errors)) {
@@ -54,7 +54,7 @@ export default (app: FastifyInstance) => {
       '/statuses/:id',
       { name: 'status', ...auth },
       async (req, reply) => {
-        const { data } = req.body;
+        const data = req.body.data;
         const id = +req.params.id;
         const status = await findById(app.db, id);
 

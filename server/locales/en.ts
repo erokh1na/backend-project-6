@@ -9,7 +9,7 @@ export default {
         passwordLength: 'Must be at least 3 characters',
       },
       statuses: {
-        nameTaken: 'A status with this name already exists',
+        nameTaken: 'This name already exists',
       },
     },
     flash: {
@@ -61,12 +61,25 @@ export default {
           error: 'Failed to delete the task',
         },
       },
+      labels: {
+        create: {
+          success: 'Label created successfully',
+        },
+        update: {
+          success: 'Label updated successfully',
+        },
+        remove: {
+          success: 'Label deleted successfully',
+          error: 'Failed to delete Label',
+        },
+      },
       authError: 'Access denied! Please login',
     },
     layouts: {
       application: {
         users: 'Users',
         statuses: 'Statuses',
+        labels: 'Labels',
         tasks: 'Tasks',
         signIn: 'Login',
         signUp: 'Register',
@@ -144,6 +157,21 @@ export default {
           description: 'Description',
           status: 'Status',
           executor: 'Executor',
+        },
+      },
+      labels: {
+        id: 'ID',
+        name: 'Name',
+        createdAt: 'Created at',
+        actions: 'Actions',
+        buttons: {
+          create: 'Create label',
+          edit: 'Update',
+          remove: 'Remove',
+          submit: 'Submit',
+        },
+        form: {
+          name: 'Name',
         },
       },
     },

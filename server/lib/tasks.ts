@@ -25,7 +25,7 @@ export type ValidationErrors = Partial<Record<keyof TasksInput, string[]>>;
 
 export const findAll = async (db: Db) => {
   return db.query.tasks.findMany({
-    with: { status: true, creator: true, executor: true },
+    with: { status: true, creator: true, executor: true, labels: true },
     orderBy: { id: 'asc' },
   });
 };
@@ -33,14 +33,14 @@ export const findAll = async (db: Db) => {
 export const findById = (db: Db, id: number) => {
   return db.query.tasks.findFirst({
     where: { id },
-    with: { status: true, creator: true, executor: true },
+    with: { status: true, creator: true, executor: true, labels: true },
   });
 };
 
 export const findByName = (db: Db, name: string) => {
   return db.query.tasks.findFirst({
     where: { name },
-    with: { status: true, creator: true, executor: true },
+    with: { status: true, creator: true, executor: true, labels: true },
   });
 };
 

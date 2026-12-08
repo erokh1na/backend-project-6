@@ -30,12 +30,12 @@ export const findById = async (db: Db, id: number): Promise<Status | undefined> 
 export const findAll = (db: Db): Promise<Status[]> =>
   db.select().from(statuses).orderBy(asc(statuses.id));
 
-export const create = (db: Db, { name }: StatusInput) => db.insert(statuses).values({ name });
+export const create = (db: Db, input: StatusInput) => db.insert(statuses).values(input);
 
-export const update = (db: Db, id: number, { name }: StatusInput) =>
+export const update = (db: Db, id: number, input: StatusInput) =>
   db
     .update(statuses)
-    .set({ name, updatedAt: new Date() })
+    .set({ name: input.name, updatedAt: new Date() })
     .where(eq(statuses.id, id))
     .returning({ updatedId: statuses.id });
 

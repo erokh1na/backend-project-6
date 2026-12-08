@@ -4,8 +4,9 @@ import users from './users.ts';
 import session from './session.ts';
 import statuses from './statuses.ts';
 import tasks from './tasks.ts';
+import labels from './labels.ts';
 
-const controllers = [welcome, users, session, statuses, tasks];
+const controllers = [welcome, users, session, statuses, tasks, labels];
 
 export default (app: FastifyInstance) => {
   controllers.forEach((f) => {
