@@ -10,6 +10,7 @@ import {
 } from '../lib/tasks.ts';
 import { findAll as findAllStatuses } from '../lib/status.ts';
 import { findAll as findAllUsers } from '../lib/users.ts';
+import { findAll as findAllLabels } from '../lib/labels.ts';
 import i18next from 'i18next';
 import _ from 'lodash';
 
@@ -20,9 +21,14 @@ export default (app: FastifyInstance) => {
   const auth = { preValidation: app.authenticate };
 
   const loadFormData = async () => {
-    const [statuses, users] = await Promise.all([findAllStatuses(app.db), findAllUsers(app.db)]);
+    const [statuses, labels, users] = await Promise.all([
+      findAllStatuses(app.db),
+      findAllLabels(app.db),
+      findAllUsers(app.db),
+    ]);
     return {
       statuses,
+      labels,
       users: users.map((u) => ({ id: u.id, name: `${u.firstName} ${u.lastName}` })),
     };
   };

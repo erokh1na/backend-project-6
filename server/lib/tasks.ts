@@ -1,5 +1,5 @@
 import type { Db } from '../db/index.ts';
-import { tasks } from '../db/schemas/index.ts';
+import { labelsToTasks, tasks } from '../db/schemas/index.ts';
 import { eq } from 'drizzle-orm';
 import i18next from 'i18next';
 import { z } from 'zod';
@@ -17,6 +17,10 @@ const buildSchema = () => {
       .string()
       .optional()
       .transform((v) => (v ? Number(v) : null)),
+    labels: z
+      .union([z.string(), z.array(z.string())])
+      .optional()
+      .transform((v) => [v ?? []].flat().map(Number)),
   });
 };
 
@@ -44,24 +48,46 @@ export const findByName = (db: Db, name: string) => {
   });
 };
 
-export const create = async (db: Db, input: TasksInput, creatorId: number) => {
-  return db.insert(tasks).values({ ...input, creatorId });
+export const create = async (db: Db, data: unknown, creatorId: number) => {
+  const { labels, ...task } = buildSchema().parse(data);
+
+  return db.transaction(async (tx) => {
+    const [created] = await tx
+      .insert(tasks)
+      .values({ ...task, creatorId })
+      .returning({ id: tasks.id });
+
+    if (labels.length > 0) {
+      await tx
+        .insert(labelsToTasks)
+        .values(labels.map((labelId) => ({ taskId: created.id, labelId })));
+    }
+
+    return created;
+  });
 };
 
 export const update = async (db: Db, id: number, data: unknown) => {
-  const input = buildSchema().parse(data);
+  const { labels, ...task } = buildSchema().parse(data);
 
-  return db
-    .update(tasks)
-    .set({
-      name: input.name,
-      description: input.description,
-      statusId: input.statusId,
-      executorId: input.executorId,
-      updatedAt: new Date(),
-    })
-    .where(eq(tasks.id, id))
-    .returning({ updatedId: tasks.id });
+  return db.transaction(async (tx) => {
+    await tx
+      .update(tasks)
+      .set({
+        name: task.name,
+        description: task.description,
+        statusId: task.statusId,
+        executorId: task.executorId,
+        updatedAt: new Date(),
+      })
+      .where(eq(tasks.id, id));
+
+    await tx.delete(labelsToTasks).where(eq(labelsToTasks.taskId, id));
+
+    if (labels.length > 0) {
+      await tx.insert(labelsToTasks).values(labels.map((labelId) => ({ taskId: id, labelId })));
+    }
+  });
 };
 
 export const remove = async (db: Db, id: number) => {

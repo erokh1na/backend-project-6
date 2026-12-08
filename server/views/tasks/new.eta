@@ -27,6 +27,14 @@
       errors: it.errors,
       options: it.users
     }) %>
+    <%~ include('../mixins/select', {
+      entity: it.task,
+      propertyName: 'labels',
+      label: it.t('views.tasks.form.labels'),
+      errors: it.errors,
+      options: it.labels,
+      multiple: true,
+    }) %>
     <%~ include("../mixins/submit", { value: it.t('views.tasks.buttons.submit') }) %>
   </form>
 </div>
