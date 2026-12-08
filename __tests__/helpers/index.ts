@@ -8,11 +8,13 @@ import {
   statuses,
   tasks,
   labels,
+  labelsToTasks,
   type NewStatus,
   type Status,
   type Label,
   type NewTask,
   type NewLabel,
+  type NewLabelToTask,
 } from '../../server/db/schemas/index.ts';
 import type { NewUser, User } from '../../server/db/schemas/index.ts';
 import { findByEmail } from '../../server/lib/users.ts';
@@ -24,9 +26,20 @@ import { findByName as findLabelByName } from '../../server/lib/labels.ts';
 
 type TestData = {
   users: { new: UserInput; another: UserInput; existing: UserInput };
-  statuses: { new: StatusInput; another: StatusInput; existing: StatusInput };
-  labels: { new: LabelInput; another: LabelInput; existing: LabelInput };
-  tasks: { new: { name: string; description: string }; existing: StatusInput };
+  statuses: {
+    new: StatusInput;
+    another: StatusInput;
+    existing: StatusInput;
+    deletable: StatusInput;
+  };
+  labels: { new: LabelInput; another: LabelInput; existing: LabelInput; deletable: LabelInput };
+  tasks: {
+    new: { name: string; description: string };
+    existing: { name: string; description: string };
+    third: { name: string; description: string };
+    fourth: { name: string; description: string };
+    fifth: { name: string; description: string };
+  };
 };
 
 const getFixturePath = (filename: string) => path.join('..', '..', '__fixtures__', filename);
@@ -42,6 +55,9 @@ export const prepareData = async (app: FastifyInstance) => {
   await app.db.insert(statuses).values(getFixtureData<NewStatus[]>('statuses.json'));
   await app.db.insert(labels).values(getFixtureData<NewLabel[]>('labels.json'));
   await app.db.insert(tasks).values(getFixtureData<NewTask[]>('tasks.json'));
+  await app.db
+    .insert(labelsToTasks)
+    .values(getFixtureData<NewLabelToTask[]>('labels_to_tasks.json'));
 };
 
 /** Пользователь из фикстур: если его нет в базе, тест падает сразу с понятной ошибкой */

@@ -28,6 +28,9 @@
     },
     "new": {
       "name": "На тестировании"
+    },
+    "deletable": {
+      "name": "Завершен"
     }
   },
   "labels": {
@@ -39,19 +42,31 @@
     },
     "new": {
       "name": "Документация"
+    },
+    "deletable": {
+      "name": "К удалению"
     }
   },
   "tasks": {
     "existing": {
       "name": "Fix login page",
-      "description": "Users cannot sign in with a valid password",
-      "statusId": 1,
-      "creatorId": 1,
-      "executorId": 2
+      "description": "Users cannot sign in with a valid password"
     },
     "new": {
       "name": "Write release notes",
       "description": "Prepare notes for the next release"
+    },
+    "third": {
+      "name": "Update documentation",
+      "description": "Refresh the setup guide"
+    },
+    "fourth": {
+      "name": "Refactor billing module",
+      "description": "Split the invoice logic"
+    },
+    "fifth": {
+      "name": "Prepare demo",
+      "description": "Slides for the Friday demo"
     }
   }
 }

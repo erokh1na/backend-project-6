@@ -26,10 +26,24 @@ const buildSchema = () => {
 
 export type TasksInput = z.infer<ReturnType<typeof buildSchema>>;
 export type ValidationErrors = Partial<Record<keyof TasksInput, string[]>>;
+export type TasksFilters = {
+  statusId?: string;
+  executorId?: string;
+  labelId?: string;
+  isCreator?: string;
+};
 
-export const findAll = async (db: Db) => {
+export const findAll = async (db: Db, filters: TasksFilters = {}, currentUserId: number) => {
+  const { statusId, executorId, labelId, isCreator } = filters;
+
   return db.query.tasks.findMany({
     with: { status: true, creator: true, executor: true, labels: true },
+    where: {
+      ...(statusId ? { statusId: +statusId } : {}),
+      ...(executorId ? { executorId: +executorId } : {}),
+      ...(labelId ? { labels: { id: +labelId } } : {}),
+      ...(isCreator ? { creatorId: currentUserId } : {}),
+    },
     orderBy: { id: 'asc' },
   });
 };

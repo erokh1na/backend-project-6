@@ -14,3 +14,6 @@ export const labelsToTasks = pgTable(
   },
   (t) => [primaryKey({ columns: [t.labelId, t.taskId] })],
 );
+
+export type LabelsToTasks = typeof labelsToTasks.$inferSelect;
+export type NewLabelToTask = typeof labelsToTasks.$inferInsert;

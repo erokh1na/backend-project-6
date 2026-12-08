@@ -133,6 +133,7 @@ const registerPlugins = async (app: FastifyInstance) => {
 
 export const options = {
   exposeHeadRoutes: false,
+  querystringParser: (str: string) => qs.parse(str),
 };
 
 export default async (app: FastifyInstance, _options?: object) => {

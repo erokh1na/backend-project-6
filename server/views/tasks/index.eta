@@ -8,6 +8,36 @@
     value: it.t('views.tasks.buttons.create'),
   }) %>
   <% } %>
+  <div>
+    <form action="<%= it.route('tasks') %>" method="get" class="my-6 py-6 px-4 bg-white">
+      <div class="grid grid-cols-3 gap-4">
+        <%~ include('../mixins/select', {
+          entity: it.filters,
+          propertyName: 'statusId',
+          label: it.t('views.tasks.form.status'),
+          options: it.statuses,
+        }) %>
+        <%~ include('../mixins/select', {
+          entity: it.filters,
+          propertyName: 'executorId',
+          label: it.t('views.tasks.form.executor'),
+          options: it.users
+        }) %>
+        <%~ include('../mixins/select', {
+          entity: it.filters,
+          propertyName: 'labelId',
+          label: it.t('views.tasks.form.label'),
+          options: it.labels
+        }) %>
+      </div>
+      <%~ include('../mixins/checkbox', {
+        entity: it.filters,
+        propertyName: 'isCreator',
+        label: it.t('views.tasks.form.creator'),
+      }) %>
+      <%~ include("../mixins/submit", { value: it.t('views.tasks.buttons.filter') }) %>
+    </form>
+  </div>
   <table class="mt-5 w-full bg-white text-left">
     <thead>
       <tr>

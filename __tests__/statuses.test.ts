@@ -94,7 +94,7 @@ describe('test statuses CRUD', () => {
 
   it('create', async () => {
     const cookies = await signIn(app, testData.users.existing);
-    const params = { name: 'На тестировании' };
+    const { new: params } = testData.statuses;
 
     const response = await app.inject({
       method: 'POST',
@@ -239,8 +239,8 @@ describe('test statuses CRUD', () => {
   });
 
   it('delete', async () => {
-    const { another } = testData.statuses;
-    const status = await getStatusByName(app, another.name);
+    const { deletable } = testData.statuses;
+    const status = await getStatusByName(app, deletable.name);
     const cookies = await signIn(app, testData.users.existing);
 
     const response = await app.inject({

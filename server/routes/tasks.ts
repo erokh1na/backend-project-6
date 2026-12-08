@@ -7,6 +7,7 @@ import {
   update,
   remove,
   type TasksInput,
+  type TasksFilters,
 } from '../lib/tasks.ts';
 import { findAll as findAllStatuses } from '../lib/status.ts';
 import { findAll as findAllUsers } from '../lib/users.ts';
@@ -16,6 +17,7 @@ import _ from 'lodash';
 
 type TaskParams = { id: string };
 type TaskBody = { data: TasksInput };
+type TasksQuery = { data: TasksFilters };
 
 export default (app: FastifyInstance) => {
   const auth = { preValidation: app.authenticate };
@@ -34,10 +36,12 @@ export default (app: FastifyInstance) => {
   };
 
   app
-    .get('/tasks', { name: 'tasks', ...auth }, async (_req, reply) => {
-      const tasks = await findAll(app.db);
+    .get<{ Querystring: TasksQuery }>('/tasks', { name: 'tasks', ...auth }, async (req, reply) => {
+      const filters = req.query.data;
+      const currentUserId = req.user!.id;
+      const tasks = await findAll(app.db, filters, currentUserId);
 
-      reply.render('/tasks/index', { tasks });
+      reply.render('/tasks/index', { tasks, filters, ...(await loadFormData()) });
       return reply;
     })
     .get('/tasks/new', { name: 'newTask', ...auth }, async (_req, reply) => {

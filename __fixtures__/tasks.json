@@ -1,9 +1,6 @@
 [
-  {
-    "name": "Fix login page",
-    "description": "Users cannot sign in with a valid password",
-    "statusId": 1,
-    "creatorId": 1,
-    "executorId": 2
-  }
+  { "name": "Fix login page", "description": "Users cannot sign in with a valid password", "statusId": 1, "creatorId": 2, "executorId": 2 },
+  { "name": "Update documentation", "description": "Refresh the setup guide", "statusId": 2, "creatorId": 2, "executorId": 4 },
+  { "name": "Refactor billing module", "description": "Split the invoice logic", "statusId": 1, "creatorId": 1, "executorId": 4 },
+  { "name": "Prepare demo", "description": "Slides for the Friday demo", "statusId": 2, "creatorId": 1, "executorId": 1 }
 ]

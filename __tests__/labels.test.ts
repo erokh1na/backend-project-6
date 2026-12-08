@@ -101,9 +101,9 @@ describe('test labels crud', () => {
 
   it('deletes a label', async () => {
     const { existing: existingUserData } = testData.users;
-    const { existing: existingLabelData } = testData.labels;
+    const { deletable: deletableLabelData } = testData.labels;
 
-    const label = await getLabelByName(app, existingLabelData.name);
+    const label = await getLabelByName(app, deletableLabelData.name);
     const cookies = await signIn(app, existingUserData);
 
     const response = await app.inject({

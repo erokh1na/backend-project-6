@@ -1,9 +1,11 @@
 import fastify, { type FastifyInstance } from 'fastify';
+import qs from 'qs';
 import {
   getStatusByName,
   getTaskByName,
   getTestData,
   getUserByEmail,
+  getLabelByName,
   prepareData,
 } from './helpers/index.ts';
 import init from '../server/app.ts';
@@ -18,6 +20,7 @@ describe('test tasks crud', () => {
   beforeAll(async () => {
     app = fastify({
       exposeHeadRoutes: false,
+      querystringParser: (str) => qs.parse(str),
       logger: { transport: { target: 'pino-pretty' } },
     });
     await init(app);
@@ -142,6 +145,136 @@ describe('test tasks crud', () => {
 
     expect(response.statusCode).toBe(302);
     expect(deletedTask).toBeUndefined();
+  });
+
+  it('returns all tasks when no filters are set', async () => {
+    const { existing: creatorData } = testData.users;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: {},
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task1.name);
+    expect(response.body).toContain(task2.name);
+    expect(response.body).toContain(task3.name);
+    expect(response.body).toContain(task4.name);
+  });
+
+  it('filters tasks by status', async () => {
+    const { existing: creatorData } = testData.users;
+    const { existing: statusData } = testData.statuses;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const status = await getStatusByName(app, statusData.name);
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: { 'data[statusId]': String(status.id) },
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task1.name);
+    expect(response.body).toContain(task3.name);
+    expect(response.body).not.toContain(task2.name);
+    expect(response.body).not.toContain(task4.name);
+  });
+
+  it('filters tasks by executor', async () => {
+    const { existing: creatorData, another: executorData } = testData.users;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const executor = await getUserByEmail(app, executorData.email);
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: { 'data[executorId]': String(executor.id) },
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task2.name);
+    expect(response.body).toContain(task3.name);
+    expect(response.body).not.toContain(task1.name);
+    expect(response.body).not.toContain(task4.name);
+  });
+
+  it('filters tasks by label', async () => {
+    const { existing: labelData } = testData.labels;
+    const { existing: creatorData } = testData.users;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const label = await getLabelByName(app, labelData.name);
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: { 'data[labelId]': String(label.id) },
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task2.name);
+    expect(response.body).toContain(task4.name);
+    expect(response.body).not.toContain(task1.name);
+    expect(response.body).not.toContain(task3.name);
+  });
+
+  it('shows only tasks created by the current user', async () => {
+    const { existing: creatorData } = testData.users;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: { 'data[isCreator]': 'true' },
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task1.name);
+    expect(response.body).toContain(task2.name);
+    expect(response.body).not.toContain(task3.name);
+    expect(response.body).not.toContain(task4.name);
+  });
+
+  it('combines several filters', async () => {
+    const { existing: creatorData } = testData.users;
+    const { existing: statusData } = testData.statuses;
+    const { existing: task1, third: task2, fourth: task3, fifth: task4 } = testData.tasks;
+
+    const status = await getStatusByName(app, statusData.name);
+    const cookies = await signIn(app, creatorData);
+
+    const response = await app.inject({
+      method: 'GET',
+      url: app.reverse('tasks'),
+      query: {
+        'data[isCreator]': 'true',
+        'data[statusId]': String(status.id),
+      },
+      cookies,
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(task1.name);
+    expect(response.body).not.toContain(task2.name);
+    expect(response.body).not.toContain(task3.name);
+    expect(response.body).not.toContain(task4.name);
   });
 
   afterAll(async () => {
