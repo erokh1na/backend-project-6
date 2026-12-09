@@ -1,10 +1,11 @@
 <% layout("../layouts/application") %>
 
 <div class="overflow-x-auto">
+  <h1 class="text-3xl font-bold"><%= it.t('views.labels.titles.index') %></h1>
   <% if (it.isAuthenticated()) { %>
   <%~ include("../mixins/linkTo", {
     href: it.route('newLabel'),
-    class: 'mt-5 inline-block h-fit rounded bg-blue-600 px-6 py-3 text-lg text-white hover:bg-blue-700',
+    class: 'mt-5 inline-block h-fit rounded bg-blue-600 px-6 py-3 text-white hover:bg-blue-700',
     value: it.t('views.labels.buttons.create'),
   }) %>
   <% } %>

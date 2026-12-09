@@ -1,5 +1,5 @@
 {
-  "name": "@hexlet/code",
+  "name": "task-manager",
   "version": "0.1.0",
   "type": "module",
   "description": "Task Manager",
@@ -44,6 +44,7 @@
     "fastify-cli": "^8.0.3",
     "fastify-reverse-routes": "^3.0.0",
     "i18next": "^26.5.10",
+    "i18next-http-middleware": "^3.11.2",
     "lodash": "^4.18.1",
     "pg": "^8.23.1",
     "pino-pretty": "^13.2.0",

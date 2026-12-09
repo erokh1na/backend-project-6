@@ -1,5 +1,6 @@
 <% layout("../layouts/application") %>
 
+<h1 class="text-3xl font-bold mb-4"><%= it.t('views.tasks.titles.new') %></h1>
 <div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
   <form action="<%= it.route('tasks') %>" method="post">
     <%~ include("../mixins/input", {
@@ -30,7 +31,7 @@
     <%~ include('../mixins/select', {
       entity: it.task,
       propertyName: 'labels',
-      label: it.t('views.tasks.form.labels'),
+      label: it.t('views.tasks.form.label'),
       errors: it.errors,
       options: it.labels,
       multiple: true,

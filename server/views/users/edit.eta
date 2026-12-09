@@ -1,5 +1,6 @@
-<% layout("../layouts/application", { header: it.t('views.users.edit.header') }) %>
+<% layout("../layouts/application") %>
 
+<h1 class="text-3xl font-bold mb-4"><%= it.t('views.users.titles.edit') %></h1>
 <div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
   <form action="<%= it.route('user', { id: String(it.user.id) }) %>" method="post">
     <input type="hidden" name="_method" value="patch">

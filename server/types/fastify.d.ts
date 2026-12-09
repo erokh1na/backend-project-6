@@ -21,3 +21,9 @@ declare module 'fastify' {
     name?: string;
   }
 }
+
+declare module '@fastify/secure-session' {
+  interface SessionData {
+    lang: 'ru' | 'en';
+  }
+}

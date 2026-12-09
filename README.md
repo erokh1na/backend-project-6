@@ -1,41 +1,57 @@
 # Менеджер задач (JS)
 
-[![hexlet-check](https://github.com/erokh1na/backend-project-6/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/erokh1na/backend-project-6/actions)
+Таск-трекер для учёта задач с пользователями, статусами и метками. Построен на Fastify, TypeScript и Drizzle ORM, покрыт тестами, работает в Docker и отправляет ошибки в Sentry.
 
-На практике узнаете про проектирование баз данных, PaaS, мониторинг ошибок, Vite, ORM, фреймворк Fastify, шаблонизацию и Tailwind CSS.
+**Демо:** https://erokh1na-backend-project-6-2de7.twc1.net/
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/backend
-Как это должно работать: https://files.hexlet.app/a/0rk6cs
+## Возможности
 
-Задеплоенное приложение: https://erokh1na-backend-project-6-2de7.twc1.net
+- Регистрация и вход, сессии на cookie
+- CRUD для пользователей, статусов, меток и задач
+- Фильтрация задач по статусу, исполнителю, метке и автору
+- Интерфейс на русском и английском
+- Отслеживание ошибок в Sentry
 
+## Технологии
 
-## Стек
+- Node.js, TypeScript, Fastify
+- Eta, Tailwind CSS, Vite
+- Drizzle ORM, PostgreSQL (Neon), PGlite для локальной разработки и тестов
+- Passport, Zod, i18next
+- Jest, oxlint, oxfmt
+- Docker, GitHub Actions, Sentry
 
-- JavaScript
-
-## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+## Быстрый старт
 
 ```bash
-git clone https://github.com/erokh1na/backend-project-6.git
-cd backend-project-6
+make setup   # зависимости, .env, сборка, миграции
+make start   # сервер и пересборка стилей
 ```
 
-## Использование
+Приложение откроется на http://localhost:3000.
+Без `DATABASE_URL` данные хранятся локально в `.pglite`.
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+## Команды
 
----
+| Команда | Что делает |
+|---|---|
+| `make start` | запуск в режиме разработки |
+| `make test` | тесты |
+| `make lint` | oxlint, oxfmt, tsc |
+| `make db-generate` | создать миграцию из схемы |
+| `make db-migrate` | применить миграции |
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+## Переменные окружения
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+См. `.env.example`.
 
-</details>
+| Переменная | Назначение |
+|---|---|
+| `SESSION_KEY` | ключ шифрования сессий (обязательна) |
+| `DATABASE_URL` | строка подключения к PostgreSQL (на проде) |
+| `SENTRY_DSN` | DSN проекта в Sentry (необязательна) |
 
-## О Хекслете
+## Деплой
 
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+Docker-образ собирается из `Dockerfile`, миграции применяются при каждом старте.
+Прод: Timeweb Cloud + Neon Postgres.

@@ -31,6 +31,14 @@
           <li><a class="hover:underline" href="<%= it.route('newSession') %>"><%= it.t('layouts.application.signIn') %></a></li>
           <li><a class="hover:underline" href="<%= it.route('newUser') %>"><%= it.t('layouts.application.signUp') %></a></li>
           <% } %>
+          <li class="flex gap-2 border-l pl-4">
+            <form action="<%= it.route('language') %>" method="post" class="flex gap-2">
+              <button type="submit" name="lang" value="ru" class="cursor-pointer hover:underline <%= it.lang === 'ru' ? 'font-bold' : '' %>"
+              >RU</button>
+              <button type="submit" name="lang" value="en" class="cursor-pointer hover:underline <%= it.lang === 'en' ? 'font-bold' : '' %>"
+              >EN</button>
+            </form>
+          </li>
         </ul>
       </div>
     </nav>
@@ -44,11 +52,5 @@
       <h1 class="mt-6 mb-4 text-4xl font-bold"><%= it.header ?? '' %></h1>
       <%~ it.body %>
     </div>
-
-    <footer class="mt-10 bg-gray-800 text-gray-100">
-      <div class="mx-auto max-w-5xl px-4 py-3">
-        <a target="_blank" href="https://ru.hexlet.io">Hexlet</a>
-      </div>
-    </footer>
   </body>
 </html>

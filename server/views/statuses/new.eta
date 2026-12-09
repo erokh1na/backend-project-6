@@ -1,5 +1,6 @@
 <% layout("../layouts/application") %>
 
+<h1 class="text-3xl font-bold mb-4"><%= it.t('views.statuses.titles.new') %></h1>
 <div class="mx-auto max-w-md rounded bg-white p-8 shadow-sm">
   <form action="<%= it.route('statuses') %>" method="post">
     <%~ include("../mixins/input", {

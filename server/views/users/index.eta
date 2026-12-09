@@ -1,10 +1,12 @@
 <% layout("../layouts/application") %>
 
 <div class="overflow-x-auto">
+  <h1 class="text-3xl font-bold"><%= it.t('views.users.titles.index') %></h1>
   <table class="mt-5 w-full bg-white text-left">
     <thead>
       <tr>
         <th class="px-3 py-3"><%= it.t('views.users.id') %></th>
+        <th class="px-3 py-3"><%= it.t('views.users.fullName') %></th>
         <th class="px-3 py-3"><%= it.t('views.users.email') %></th>
         <th class="px-3 py-3"><%= it.t('views.users.createdAt') %></th>
         <% if (it.currentUser) { %>
@@ -16,6 +18,7 @@
       <% it.users.forEach((user) => { %>
       <tr class="odd:bg-gray-50">
         <td class="px-3 py-2"><%= user.id %></td>
+        <td class="px-3 py-2"><%= user.fullName ?? `${user.firstName} ${user.lastName}` %></td>
         <td class="px-3 py-2"><%= user.email %></td>
         <td class="px-3 py-2"><%= it.formatDate(user.createdAt) %></td>
         <% if (it.currentUser) { %>

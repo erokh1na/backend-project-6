@@ -44,6 +44,21 @@ export default (app: FastifyInstance) => {
       reply.render('/tasks/index', { tasks, filters, ...(await loadFormData()) });
       return reply;
     })
+    .get<{ Params: TaskParams }>('/tasks/:id', { name: 'oneTask', ...auth }, async (req, reply) => {
+      const id = +req.params.id;
+
+      const task = await findById(app.db, id);
+
+      console.log('task111', task);
+
+      if (!task) {
+        reply.code(404).render('/errors/404');
+        return reply;
+      }
+
+      reply.render('/tasks/one', { task });
+      return reply;
+    })
     .get('/tasks/new', { name: 'newTask', ...auth }, async (_req, reply) => {
       reply.render('tasks/new', { task: {}, ...(await loadFormData()) });
       return reply;

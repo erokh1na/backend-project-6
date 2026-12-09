@@ -1,4 +1,4 @@
-import i18next from 'i18next';
+import i18next, { type TOptions } from 'i18next';
 import _ from 'lodash';
 import type { FastifyInstance } from 'fastify';
 
@@ -6,8 +6,8 @@ export default (app: FastifyInstance) => ({
   route(name: string, params?: Record<string, string | number>) {
     return app.reverse(name, params);
   },
-  t(key: string) {
-    return i18next.t(key);
+  t(key: string, options?: TOptions) {
+    return i18next.t(key, options);
   },
   _,
   getAlertClass(type: string) {

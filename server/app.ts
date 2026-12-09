@@ -73,9 +73,12 @@ const setupLocalization = async () => {
 
 const addHooks = (app: FastifyInstance) => {
   app.addHook('preHandler', async (req, reply) => {
+    const lang = req.session.get('lang') ?? 'ru';
     reply.locals = {
       isAuthenticated: () => req.isAuthenticated(),
       currentUser: req.user,
+      lang,
+      t: i18next.getFixedT(lang),
     };
   });
 };
@@ -140,9 +143,8 @@ export const options = {
 export default async (app: FastifyInstance, _options?: object) => {
   Sentry.setupFastifyErrorHandler(app);
 
-  await registerPlugins(app);
-
   await setupLocalization();
+  await registerPlugins(app);
   setUpViews(app);
   setUpStaticAssets(app);
   addRoutes(app);

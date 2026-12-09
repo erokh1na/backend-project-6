@@ -95,9 +95,14 @@ export default {
       },
       users: {
         id: 'ID',
+        fullName: 'Full name',
         email: 'Email',
         createdAt: 'Created at',
         actions: 'Actions',
+        titles: {
+          index: 'Users',
+          edit: 'Edit user',
+        },
         buttons: {
           edit: 'Update',
           remove: 'Remove',
@@ -118,9 +123,16 @@ export default {
       },
       welcome: {
         index: {
-          hello: 'Hello from Hexlet!',
-          description: 'Online programming school',
-          more: 'Learn more',
+          description:
+            'A task tracker for managing tasks with users, statuses and labels. Built with Fastify, TypeScript and Drizzle ORM, covered by tests, runs in Docker and reports errors to Sentry.',
+          featuresTitle: 'Features',
+          features: [
+            'Sign up and sign in, cookie-based sessions',
+            'CRUD for users, statuses, labels and tasks',
+            'Filter tasks by status, assignee, label and author',
+            'Russian and English interface',
+            'Error tracking with Sentry',
+          ],
         },
       },
       statuses: {
@@ -128,6 +140,11 @@ export default {
         name: 'Name',
         createdAt: 'Created at',
         actions: 'Actions',
+        titles: {
+          index: 'Statuses',
+          new: 'Create status',
+          edit: 'Edit status',
+        },
         buttons: {
           create: 'Create status',
           edit: 'Update',
@@ -146,6 +163,11 @@ export default {
         executor: 'Executor',
         createdAt: 'Created at',
         actions: 'Actions',
+        titles: {
+          index: 'Tasks',
+          new: 'Create task',
+          edit: 'Edit task',
+        },
         buttons: {
           create: 'Create task',
           edit: 'Edit',
@@ -161,12 +183,22 @@ export default {
           creator: 'Only my tasks',
           executor: 'Executor',
         },
+        one: {
+          creator: 'Author',
+          executor: 'Executor',
+          createdAt: 'Created at',
+        },
       },
       labels: {
         id: 'ID',
         name: 'Name',
         createdAt: 'Created at',
         actions: 'Actions',
+        titles: {
+          index: 'Labels',
+          new: 'Create label',
+          edit: 'Edit label',
+        },
         buttons: {
           create: 'Create label',
           edit: 'Update',

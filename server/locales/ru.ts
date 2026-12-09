@@ -95,9 +95,14 @@ export default {
       },
       users: {
         id: 'ID',
+        fullName: 'Полное имя',
         email: 'Email',
         createdAt: 'Дата создания',
         actions: 'Действия',
+        titles: {
+          index: 'Пользователи',
+          edit: 'Изменение пользователя',
+        },
         buttons: {
           edit: 'Изменить',
           remove: 'Удалить',
@@ -118,16 +123,28 @@ export default {
       },
       welcome: {
         index: {
-          hello: 'Привет от Хекслета!',
-          description: 'Практические курсы по программированию',
-          more: 'Узнать Больше',
+          description:
+            'Таск-трекер для учёта задач с пользователями, статусами и метками. Построен на Fastify, TypeScript и Drizzle ORM, покрыт тестами, работает в Docker и отправляет ошибки в Sentry.',
+          featuresTitle: 'Возможности',
+          features: [
+            'Регистрация и вход, сессии на cookie',
+            'CRUD для пользователей, статусов, меток и задач',
+            'Фильтрация задач по статусу, исполнителю, метке и автору',
+            'Интерфейс на русском и английском',
+            'Отслеживание ошибок в Sentry',
+          ],
         },
       },
       statuses: {
         id: 'ID',
-        name: 'Название',
+        name: 'Наименование',
         createdAt: 'Дата создания',
         actions: 'Действия',
+        titles: {
+          index: 'Статусы',
+          new: 'Создание статуса',
+          edit: 'Изменение статуса',
+        },
         buttons: {
           create: 'Создать статус',
           edit: 'Изменить',
@@ -135,17 +152,22 @@ export default {
           submit: 'Создать',
         },
         form: {
-          name: 'Название',
+          name: 'Наименование',
         },
       },
       tasks: {
         id: 'ID',
-        name: 'Название',
+        name: 'Наименование',
         status: 'Статус',
         creator: 'Автор',
         executor: 'Исполнитель',
         createdAt: 'Дата создания',
         actions: 'Действия',
+        titles: {
+          index: 'Задачи',
+          new: 'Создание задачи',
+          edit: 'Изменение задачи',
+        },
         buttons: {
           create: 'Создать задачу',
           edit: 'Изменить',
@@ -154,19 +176,29 @@ export default {
           filter: 'Показать',
         },
         form: {
-          name: 'Название',
+          name: 'Наименование',
           description: 'Описание',
           status: 'Статус',
           label: 'Метка',
           creator: 'Только мои задачи',
           executor: 'Исполнитель',
         },
+        one: {
+          creator: 'Автор',
+          executor: 'Исполнитель',
+          createdAt: 'Дата создания',
+        },
       },
       labels: {
         id: 'ID',
-        name: 'Название',
+        name: 'Наименование',
         createdAt: 'Дата создания',
         actions: 'Действия',
+        titles: {
+          index: 'Метки',
+          new: 'Создание метки',
+          edit: 'Изменение метки',
+        },
         buttons: {
           create: 'Создать метку',
           edit: 'Изменить',
@@ -174,7 +206,7 @@ export default {
           submit: 'Создать',
         },
         form: {
-          name: 'Название',
+          name: 'Наименование',
         },
       },
     },

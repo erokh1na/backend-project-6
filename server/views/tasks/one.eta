@@ -1,0 +1,45 @@
+<% layout("../layouts/application") %>
+
+<div class="overflow-x-auto">
+  <h1 class="text-3xl font-bold mb-4"><%= it.task.name %></h1>
+  <div class="flex justify-between bg-white py-8 px-4">
+    <p><%= it.task.description %></p>
+
+    <div class="flex flex-col gap-4 w-[40%] border-l-1 px-4">
+      <div class="flex gap-2">
+      <% (it.task.labels ?? []).forEach((label) => { %>
+        <div class="px-4 py-1 rounded-md text-sm bg-gray-100 text-gray-800 ring-1 ring-inset ring-gray-200"><%= label.name %></div>
+      <% }) %>
+      </div>
+      <dl class="flex flex-col gap-1">
+        <div class="flex gap-2">
+          <dt class="text-gray-500"><%= it.t('views.tasks.one.creator') %></dt>
+          <dd><%= it.task.creator.firstName %> <%= it.task.creator.lastName %></dd>
+        </div>
+        <% if (it.task.executor) { %>
+          <div class="flex gap-2">
+            <dt class="text-gray-500"><%= it.t('views.tasks.one.executor') %></dt>
+            <dd><%= it.task.executor.firstName %> <%= it.task.executor.lastName %></dd>
+          </div>
+        <% } %>
+        <div class="flex gap-2">
+          <dt class="text-gray-500"><%= it.t('views.tasks.one.createdAt') %></dt>
+          <dd><%= it.formatDate(it.task.createdAt) %></dd>
+        </div>
+      </dl>
+      <div class="flex gap-2">
+        <%~ include("../mixins/linkTo", {
+          href: it.route('editTasks', { id: it.task.id }),
+          class: 'inline-block h-fit rounded bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700',
+          value: it.t('views.tasks.buttons.edit'),
+        }) %>
+        <%~ include("../mixins/buttonTo", {
+          action: it.route('removeTasks', { id: it.task.id }),
+          method: 'delete',
+          class: 'inline-block h-fit cursor-pointer rounded bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700',
+          value: it.t('views.tasks.buttons.remove'),
+        }) %>
+      </div>
+    </div>
+  </div>
+</div>

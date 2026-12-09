@@ -1,10 +1,11 @@
 <% layout("../layouts/application") %>
 
 <div class="overflow-x-auto">
+  <h1 class="text-3xl font-bold"><%= it.t('views.tasks.titles.index') %></h1>
   <% if (it.isAuthenticated()) { %>
   <%~ include("../mixins/linkTo", {
     href: it.route('newTask'),
-    class: 'mt-5 inline-block h-fit rounded bg-blue-600 px-6 py-3 text-lg text-white hover:bg-blue-700',
+    class: 'mt-5 inline-block h-fit rounded bg-blue-600 px-6 py-3 text-white hover:bg-blue-700',
     value: it.t('views.tasks.buttons.create'),
   }) %>
   <% } %>
@@ -54,7 +55,9 @@
       <% it.tasks.forEach((task) => { %>
       <tr class="odd:bg-gray-50">
         <td class="px-3 py-2"><%= task.id %></td>
-        <td class="px-3 py-2"><%= task.name %></td>
+        <td class="px-3 py-2">
+          <a class="text-blue-500" href="<%= it.route('oneTask', { id: task.id }) %>"><%= task.name %></a>
+        </td>
         <td class="px-3 py-2"><%= task.status.name %></td>
         <td class="px-3 py-2"><%= task.creator.firstName %> <%= task.creator.lastName %></td>
         <td class="px-3 py-2">
