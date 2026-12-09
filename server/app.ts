@@ -6,6 +6,7 @@ import fastifyFormbody from '@fastify/formbody';
 import fastifySecureSession from '@fastify/secure-session';
 import fastifyPassport from '@fastify/passport';
 import fastifySensible from '@fastify/sensible';
+import * as Sentry from '@sentry/node';
 import { plugin as fastifyReverseRoutes } from 'fastify-reverse-routes';
 import qs from 'qs';
 import { Eta } from 'eta';
@@ -137,6 +138,8 @@ export const options = {
 };
 
 export default async (app: FastifyInstance, _options?: object) => {
+  Sentry.setupFastifyErrorHandler(app);
+
   await registerPlugins(app);
 
   await setupLocalization();
